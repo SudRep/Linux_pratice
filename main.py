@@ -8,7 +8,13 @@ students_db = [
 
 def get_average_grade(student):
     # Считает средний балл студента
-    return sum(student["grades"]) / len(student["grades"])
+    grades = [
+        g for g in student["grades"]
+        if isinstance(g, (int, float)) and not isinstance(g, bool)
+    ]
+    if not grades:
+        return 0
+    return sum(grades) / len(grades)
 
 
 def find_student_by_id(student_id):
